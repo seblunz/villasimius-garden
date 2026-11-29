@@ -64,6 +64,7 @@
 <script>
 (() => {
   const SALT = Uint8Array.from(atob("1dhqp8dbCHPNimoRB9yikw=="), (c) => c.charCodeAt(0)), ITER = 250000;
+  const BUILD = "mx28au95";   // changes every build: browsers never reuse an outdated bundle
   const STORE = "vg-key-v1";
   const $ = (id) => document.getElementById(id);
   const b64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)));
@@ -76,7 +77,7 @@
   }
   const decrypt = (key, buf) => crypto.subtle.decrypt({ name: "AES-GCM", iv: buf.slice(0, 12) }, key, buf.slice(12));
   async function fetchBin(name) {
-    const r = await fetch("data/" + name + ".bin");
+    const r = await fetch("data/" + name + ".bin?v=" + BUILD, { cache: "no-cache" });
     if (!r.ok) throw new Error("HTTP " + r.status + " for " + name);
     return r.arrayBuffer();
   }
